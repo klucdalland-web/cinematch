@@ -1,4 +1,5 @@
 import { tmdbApi } from "../api/tmdb.js";
+import { createSearchBar } from "../components/search.js";
 import { renderMovieGrid, renderSkeletonGrid } from "../components/movieCard.js";
 import { setActiveNav } from "../components/header.js";
 
@@ -10,7 +11,8 @@ export async function renderHomePage(root) {
       <div class="hero__media" id="hero-media"></div>
       <div class="hero__content">
         <h1 class="hero__brand">CinéMatch</h1>
-        <p class="hero__tagline">Films populaires.</p>
+        <p class="hero__tagline">Films populaires et recherche.</p>
+        <div id="hero-search"></div>
       </div>
     </section>
 
@@ -30,12 +32,14 @@ export async function renderHomePage(root) {
   `;
 
   const catalog = root.querySelector("#catalog");
+  const titleEl = root.querySelector("#catalog-title");
   const pagination = root.querySelector("#pagination");
   const pageLabel = root.querySelector("#page-label");
   const prevBtn = root.querySelector("#prev-page");
   const nextBtn = root.querySelector("#next-page");
   const heroMedia = root.querySelector("#hero-media");
 
+  let query = "";
   let page = 1;
   let totalPages = 1;
 
@@ -44,8 +48,15 @@ export async function renderHomePage(root) {
     pagination.hidden = true;
 
     try {
-      const data = await tmdbApi.getPopularMovies(page);
+      const data = query
+        ? await tmdbApi.searchMovies(query, page)
+        : await tmdbApi.getPopularMovies(page);
+
       totalPages = Math.min(data.total_pages || 1, 500);
+      titleEl.textContent = query
+        ? `Résultats pour « ${query} »`
+        : "Films populaires";
+
       renderMovieGrid(catalog, data.results || []);
 
       if ((data.results || []).length) {
@@ -55,8 +66,11 @@ export async function renderHomePage(root) {
         nextBtn.disabled = page >= totalPages;
       }
 
-      if (page === 1 && data.results?.[0]?.backdrop_path) {
-        const backdrop = tmdbApi.imageUrl(data.results[0].backdrop_path, "w1280");
+      if (!query && page === 1 && data.results?.[0]?.backdrop_path) {
+        const backdrop = tmdbApi.imageUrl(
+          data.results[0].backdrop_path,
+          "w1280"
+        );
         heroMedia.innerHTML = `<img src="${backdrop}" alt="" />`;
       }
     } catch (error) {
@@ -69,10 +83,21 @@ export async function renderHomePage(root) {
     }
   }
 
+  const searchBar = createSearchBar({
+    placeholder: "Rechercher un titre…",
+    onSearch: (value) => {
+      query = value;
+      page = 1;
+      load();
+    },
+  });
+  root.querySelector("#hero-search").appendChild(searchBar);
+
   prevBtn.addEventListener("click", () => {
     if (page > 1) {
       page -= 1;
       load();
+      catalog.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 
@@ -80,6 +105,7 @@ export async function renderHomePage(root) {
     if (page < totalPages) {
       page += 1;
       load();
+      catalog.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 
