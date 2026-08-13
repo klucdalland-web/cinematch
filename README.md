@@ -20,3 +20,4 @@ python3 -m http.server 5500
 - Loader et gestion des erreurs
 - Recherche
 - Notes colorées selon la note
+- Modale de détails (synopsis + genres)
