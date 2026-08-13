@@ -1,5 +1,11 @@
 import { tmdbApi } from "../api/tmdb.js";
-import { escapeHtml, formatRating, getRatingClass, yearFromDate } from "../utils/helpers.js";
+import {
+  escapeHtml,
+  formatRating,
+  getRatingClass,
+  yearFromDate,
+} from "../utils/helpers.js";
+import { openMovieModal } from "./modal.js";
 
 export function createMovieCard(movie, index = 0) {
   const poster = tmdbApi.imageUrl(movie.poster_path);
@@ -9,7 +15,9 @@ export function createMovieCard(movie, index = 0) {
   article.style.animationDelay = `${Math.min(index, 12) * 40}ms`;
 
   article.innerHTML = `
-    <div class="movie-card__link">
+    <button class="movie-card__link" type="button" data-open-modal="${movie.id}" aria-label="Voir les détails de ${escapeHtml(
+      movie.title
+    )}">
       ${
         poster
           ? `<img class="movie-card__poster" src="${poster}" alt="Affiche de ${escapeHtml(
@@ -17,15 +25,21 @@ export function createMovieCard(movie, index = 0) {
             )}" loading="lazy" />`
           : `<div class="movie-card__poster movie-card__poster--empty">Pas d'affiche</div>`
       }
-    </div>
+    </button>
     <div class="movie-card__meta">
       <h3 class="movie-card__title">${escapeHtml(movie.title)}</h3>
       <div class="movie-card__info">
-        <span class="movie-card__rating ${ratingClass}">${formatRating(movie.vote_average)}</span>
+        <span class="movie-card__rating ${ratingClass}">${formatRating(
+          movie.vote_average
+        )}</span>
         <span>${yearFromDate(movie.release_date)}</span>
       </div>
     </div>
   `;
+
+  article.querySelector("[data-open-modal]").addEventListener("click", () => {
+    openMovieModal(movie.id, movie);
+  });
 
   return article;
 }
