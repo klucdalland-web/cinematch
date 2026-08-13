@@ -15,6 +15,8 @@ export function setActiveNav(routeName) {
   });
 }
 
+import { router } from "../router.js";
+
 export function initHeader() {
   updateFavoritesBadge();
   window.addEventListener("favorites:change", updateFavoritesBadge);
@@ -49,10 +51,16 @@ export function initHeader() {
       else openNav();
     });
 
-    // close when clicking a link
+    // handle link clicks: use router.navigate to avoid missed default navigation
     nav.querySelectorAll(".nav__link").forEach((link) => {
-      link.addEventListener("click", () => {
-        if (nav.classList.contains("is-open")) closeNav();
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href") || "#/";
+        // allow normal behavior for external links
+        if (href.startsWith("http") || link.target === "_blank") return;
+        e.preventDefault();
+        const path = href.replace(/^#/, "");
+        router.navigate(path);
+        closeNav();
       });
     });
 
