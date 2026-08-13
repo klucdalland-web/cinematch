@@ -65,8 +65,23 @@
 }
 
 .movie-card__rating {
-  color: var(--color-amber);
   font-weight: 700;
+}
+
+.rating--high {
+  color: var(--color-success);
+}
+
+.rating--mid {
+  color: var(--color-warning);
+}
+
+.rating--low {
+  color: var(--color-danger);
+}
+
+.rating--unknown {
+  color: var(--color-muted);
 }
 
 
