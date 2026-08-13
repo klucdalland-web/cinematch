@@ -90,6 +90,44 @@
 
 @media (max-width: 639px) {
   .hero {
-    min-height: 62vh;
+    min-height: 55vh;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero__content {
+    width: min(100% - 1.25rem, var(--max-width));
+    padding-block: var(--space-6) var(--space-5);
+  }
+
+  .hero__brand {
+    font-size: clamp(2.2rem, 12vw, 3.5rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero__tagline {
+    font-size: 1rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .catalog-toolbar {
+    margin-bottom: var(--space-4);
+  }
+
+  .hero .search {
+    max-width: none;
+  }
+
+  /* Limit hero media height on small screens to avoid pushing content too far down */
+  .hero__media img {
+    max-height: 220px;
+    height: auto;
+    object-fit: cover;
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero {
+    min-height: 50vh;
   }
 }

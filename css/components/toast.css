@@ -43,3 +43,16 @@
     transform: translateY(8px);
   }
 }
+
+@media (max-width: 639px) {
+  .toast-root {
+    left: 1rem;
+    right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: auto;
+  }
+
+  .toast {
+    font-size: 0.9rem;
+  }
+}

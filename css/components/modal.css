@@ -136,6 +136,67 @@ body.modal-open {
   }
 }
 
+@media (max-width: 639px) {
+  .modal-root {
+    padding: 0;
+    align-items: end;
+  }
+
+  .modal__dialog {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: var(--space-4);
+    animation: modal-slide-up 280ms var(--ease-out);
+  }
+
+  .modal__header {
+    grid-template-columns: 72px 1fr;
+    gap: var(--space-3);
+    padding-right: 1.75rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .modal__poster {
+    width: 72px;
+  }
+
+  .modal__overview {
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .modal__header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .modal__poster {
+    width: 100px;
+    margin-inline: auto;
+  }
+
+  .modal__genres {
+    justify-content: center;
+  }
+
+  .modal__meta {
+    justify-content: center;
+  }
+}
+
+@keyframes modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .chip {
   padding: 0.35rem 0.7rem;
   border: 1px solid var(--color-line);

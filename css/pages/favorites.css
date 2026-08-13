@@ -22,3 +22,13 @@
 .favorites-empty p {
   margin-bottom: var(--space-5);
 }
+
+@media (max-width: 639px) {
+  .favorites-page__intro {
+    margin-bottom: var(--space-4);
+  }
+
+  .favorites-empty {
+    padding: var(--space-6) var(--space-4);
+  }
+}

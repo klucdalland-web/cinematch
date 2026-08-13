@@ -7,6 +7,7 @@ body {
     radial-gradient(ellipse 70% 50% at 100% 0%, rgba(80, 120, 180, 0.12), transparent 50%),
     linear-gradient(165deg, var(--color-ink) 0%, #12182a 45%, #1a1520 100%);
   background-attachment: fixed;
+  overflow-x: hidden;
 }
 
 .grain {
