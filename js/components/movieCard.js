@@ -1,8 +1,9 @@
 import { tmdbApi } from "../api/tmdb.js";
-import { escapeHtml, formatRating, yearFromDate } from "../utils/helpers.js";
+import { escapeHtml, formatRating, getRatingClass, yearFromDate } from "../utils/helpers.js";
 
 export function createMovieCard(movie, index = 0) {
   const poster = tmdbApi.imageUrl(movie.poster_path);
+  const ratingClass = getRatingClass(movie.vote_average);
   const article = document.createElement("article");
   article.className = "movie-card";
   article.style.animationDelay = `${Math.min(index, 12) * 40}ms`;
@@ -20,7 +21,7 @@ export function createMovieCard(movie, index = 0) {
     <div class="movie-card__meta">
       <h3 class="movie-card__title">${escapeHtml(movie.title)}</h3>
       <div class="movie-card__info">
-        <span class="movie-card__rating">${formatRating(movie.vote_average)}</span>
+        <span class="movie-card__rating ${ratingClass}">${formatRating(movie.vote_average)}</span>
         <span>${yearFromDate(movie.release_date)}</span>
       </div>
     </div>
