@@ -11,7 +11,7 @@ export async function renderHomePage(root) {
       <div class="hero__media" id="hero-media"></div>
       <div class="hero__content">
         <h1 class="hero__brand">CinéMatch</h1>
-        <p class="hero__tagline">Films populaires et recherche.</p>
+        <p class="hero__tagline">Films populaires, recherche et favoris.</p>
         <div id="hero-search"></div>
       </div>
     </section>
