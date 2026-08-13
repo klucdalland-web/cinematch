@@ -21,3 +21,4 @@ python3 -m http.server 5500
 - Recherche
 - Notes colorées selon la note
 - Modale de détails (synopsis + genres)
+- Favoris (localStorage)
