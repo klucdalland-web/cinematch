@@ -22,3 +22,4 @@ python3 -m http.server 5500
 - Notes colorées selon la note
 - Modale de détails (synopsis + genres)
 - Favoris (localStorage)
+- Mise en page responsive (mobile, tablette, desktop)
