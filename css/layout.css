@@ -1,0 +1,113 @@
+.app {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+  min-height: calc(100vh - var(--header-h) - 5rem);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.site-footer {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+  padding-block: var(--space-5) var(--space-7);
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.site-footer a {
+  color: var(--color-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.section {
+  margin-block: var(--space-6);
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.section__title {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 480px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 640px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .movie-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 1200px) {
+  .movie-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .app {
+    width: min(100% - 1.25rem, var(--max-width));
+    padding-block: var(--space-4) var(--space-6);
+    min-height: calc(100vh - var(--header-h) - 4rem);
+  }
+
+  .site-footer {
+    width: min(100% - 1.25rem, var(--max-width));
+    padding-block: var(--space-4) var(--space-5);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .section {
+    margin-block: var(--space-4);
+  }
+
+  .section__head {
+    margin-bottom: var(--space-4);
+  }
+
+  .state-panel {
+    padding: var(--space-6) var(--space-3);
+  }
+}
+
+.state-panel {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-muted);
+}
+
+.state-panel--error {
+  color: var(--color-danger);
+}
+
+.state-panel__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
