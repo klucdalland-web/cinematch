@@ -19,3 +19,4 @@ python3 -m http.server 5500
 - Grille de cartes (affiche, titre, date, note)
 - Loader et gestion des erreurs
 - Recherche
+- Notes colorées selon la note
