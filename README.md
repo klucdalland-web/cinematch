@@ -18,3 +18,4 @@ python3 -m http.server 5500
 - Films populaires
 - Grille de cartes (affiche, titre, date, note)
 - Loader et gestion des erreurs
+- Recherche
