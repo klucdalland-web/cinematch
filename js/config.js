@@ -1,0 +1,12 @@
+export const CONFIG = {
+  TMDB_ACCESS_TOKEN:
+    "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4ZjUxMTEwZDI0OWExMDcyOTczZDFiODNkNjhhMjNkNCIsIm5iZiI6MTc4NjYwNDE3MS4zNjcsInN1YiI6IjZhN2Q2YThiNGQyZjQ4ZWEyYWM4OTE0OCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.OdL6fKUt5o8CXh7Wx9Z0CVKoT9w2ANQxQNolYWWMMW0",
+  TMDB_BASE_URL: "https://api.themoviedb.org/3",
+  TMDB_IMAGE_BASE: "https://image.tmdb.org/t/p",
+  LANGUAGE: "fr-FR",
+  POSTER_SIZE: "w500",
+  BACKDROP_SIZE: "w1280",
+  PROFILE_SIZE: "w185",
+  DEBOUNCE_MS: 400,
+  FAVORITES_KEY: "cinematch_favorites",
+};
